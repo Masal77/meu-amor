@@ -1,0 +1,92 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+.titulo {
+  color: #e63946;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 32px;
+  animation: heartbeat 2s infinite;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  max-width: 350px;
+  width: 100%;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  opacity: 0; /* começa invisível */
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card img {
+  width: 80%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  color: #e63946;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 15px;
+}
+
+.card button {
+  padding: 10px 20px;
+  border: none;
+  background: #e63946;
+  color: white;
+  font-size: 14px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  background: #ff4d6d;
+  transform: scale(1.05);
+}
+
+.hidden-message {
+  display: none;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #e63946;
+  font-size: 18px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+}
+
+.hidden-message.show {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
